@@ -18,6 +18,7 @@ import {
   Linkedin
 } from 'lucide-react';
 import contactInfo from '../data/contact-info.json';
+import customerSupportHeroBg from '../assets/customer-support.jpg';
 
 interface ContactMethod {
   icon: React.ComponentType<{ className?: string }>;
@@ -113,7 +114,7 @@ const ContactPage: React.FC = () => {
       <PageHero
         title="Contact Us"
         subtitle="We're here to help. Reach out through any of our contact channels or visit one of our offices."
-        backgroundImage="https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20customer%20service%20center%20with%20friendly%20staff%20helping%20customers%2C%20bright%20and%20welcoming%20office%20environment%2C%20professional%20business%20setting%2C%20clean%20and%20modern%20design&image_size=landscape_16_9"
+        backgroundImage={customerSupportHeroBg}
       />
 
       {/* Contact Methods */}

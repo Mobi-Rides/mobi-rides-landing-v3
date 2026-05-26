@@ -3,7 +3,7 @@
     "title": "Host Support Center",
     "subtitle": "Get the help you need, when you need it",
     "description": "Access comprehensive support resources, connect with our team, and join the MobiRides host community in Botswana.",
-    "backgroundImage": "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20customer%20support%20center%20with%20friendly%20staff%20helping%20rideshare%20drivers%20in%20modern%20office%20environment%20Botswana&image_size=landscape_16_9",
+    "backgroundImage": "/mobirides-logo.jpg",
     "ctaText": "Get Support Now"
   },
   "quickActions": {

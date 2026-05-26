@@ -186,7 +186,7 @@ const HostCommunityPage: React.FC = () => {
       totalRides: 2847,
       monthlyEarnings: 'P8,500',
       story: 'Started hosting to supplement his teaching income and now runs a successful side business.',
-      avatar: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20headshot%20of%20a%20friendly%20african%20man%20teacher%20from%20botswana%20smiling%20warmly&image_size=square'
+      avatar: '/team/modisa-headshot.jpg'
     },
     {
       id: '2',
@@ -196,7 +196,7 @@ const HostCommunityPage: React.FC = () => {
       totalRides: 1923,
       monthlyEarnings: 'P7,200',
       story: 'Mining professional who hosts during evenings and weekends to explore entrepreneurship.',
-      avatar: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20headshot%20of%20an%20african%20woman%20mining%20professional%20from%20botswana%20smiling%20confidently&image_size=square'
+      avatar: '/team/refilwe-nttshambiwa.png'
     },
     {
       id: '3',
@@ -206,7 +206,7 @@ const HostCommunityPage: React.FC = () => {
       totalRides: 3156,
       monthlyEarnings: 'P9,100',
       story: 'University student who built a flexible income stream around her class schedule and tourism season.',
-      avatar: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20headshot%20of%20a%20young%20african%20college%20student%20from%20botswana%20smiling%20brightly&image_size=square'
+      avatar: '/team/loago-kaelo.png'
     }
   ];
 

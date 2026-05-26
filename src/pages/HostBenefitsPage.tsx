@@ -7,6 +7,7 @@ import {
   Sun, ChevronRight, Play, Award, DollarSign, MapPin
 } from 'lucide-react';
 import hostBenefitsData from '../data/hostBenefits.json';
+import hostBenefitsHeroBg from '../assets/host-earning-professional.jpg';
 
 interface EarningTimeframe {
   period: string;
@@ -105,7 +106,7 @@ const HostBenefitsPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/90 to-green-600/90"></div>
           <div className="absolute inset-0">
             <img 
-              src={hostBenefitsData.hero.backgroundImage}
+              src={hostBenefitsHeroBg}
               alt="MobiRides Host"
               className="w-full h-full object-cover"
             />

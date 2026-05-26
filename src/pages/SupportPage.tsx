@@ -21,6 +21,7 @@ import {
   Settings
 } from 'lucide-react';
 import supportData from '../data/support-articles.json';
+import supportHeroBg from '../assets/customer-support.jpg';
 
 interface FAQ {
   id: string;
@@ -144,7 +145,7 @@ const SupportPage: React.FC = () => {
       <PageHero
         title="Support Center"
         subtitle="Find answers to your questions and get the help you need. Search our knowledge base or contact our support team."
-        backgroundImage="https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20help%20center%20with%20customer%20support%20representatives%20assisting%20users%2C%20bright%20and%20organized%20workspace%2C%20technology%20and%20communication%20theme%2C%20professional%20service%20environment&image_size=landscape_16_9"
+        backgroundImage={supportHeroBg}
       />
 
       {/* Search and Quick Actions */}

@@ -4,7 +4,7 @@
     "subtitle": "Join thousands of drivers earning extra income in Botswana",
     "description": "Turn your car into a money-making opportunity. Drive when you want, earn what you deserve, and be part of Botswana's leading ride-sharing platform.",
     "ctaText": "Start Earning Today",
-    "backgroundImage": "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20African%20driver%20smiling%20in%20modern%20car%20in%20Botswana%20city%20street%20sunny%20day%20professional%20photography&image_size=landscape_16_9"
+    "backgroundImage": "/mobirides-logo.jpg"
   },
   "earningPotential": {
     "title": "Your Earning Potential",
@@ -122,7 +122,7 @@
       "id": "thabo-gaborone",
       "name": "Thabo Mokoena",
       "location": "Gaborone",
-      "image": "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20African%20man%20smiling%20next%20to%20clean%20sedan%20car%20in%20Gaborone%20Botswana%20portrait%20photography&image_size=square",
+      "image": "/team/modisa-headshot.jpg",
       "duration": "2 years",
       "monthlyEarnings": "BWP 15,000",
       "rating": 4.9,
@@ -138,7 +138,7 @@
       "id": "neo-francistown",
       "name": "Neo Kgosana",
       "location": "Francistown",
-      "image": "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20African%20woman%20smiling%20standing%20next%20to%20modern%20SUV%20in%20Francistown%20Botswana%20portrait%20photography&image_size=square",
+      "image": "/team/refilwe-nttshambiwa.png",
       "duration": "18 months",
       "monthlyEarnings": "BWP 12,500",
       "rating": 4.8,
@@ -154,7 +154,7 @@
       "id": "kabo-maun",
       "name": "Kabo Tsheko",
       "location": "Maun",
-      "image": "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20African%20man%20smiling%20with%20pickup%20truck%20in%20Maun%20Botswana%20tourism%20area%20portrait%20photography&image_size=square",
+      "image": "/team/awumsuri-headshot.jpg",
       "duration": "1 year",
       "monthlyEarnings": "BWP 8,500",
       "rating": 4.9,
