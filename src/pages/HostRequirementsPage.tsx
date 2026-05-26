@@ -8,6 +8,7 @@ import {
   AlertCircle, HelpCircle, FileCheck
 } from 'lucide-react';
 import hostRequirementsData from '../data/hostRequirements.json';
+import hostRequirementsHeroBg from '../assets/banners/host-hero.jpg';
 
 interface Requirement {
   requirement: string;
@@ -132,7 +133,7 @@ const HostRequirementsPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/90 to-green-600/90"></div>
           <div className="absolute inset-0">
             <img 
-              src={hostRequirementsData.hero.backgroundImage}
+              src={hostRequirementsHeroBg}
               alt="MobiRides Host Requirements"
               className="w-full h-full object-cover"
             />

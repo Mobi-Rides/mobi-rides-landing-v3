@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import localPosts from '@/data/blog-posts.json';
+import blogHeroBg from '../assets/gaborone-business.jpg';
 
 
 
@@ -245,7 +246,7 @@ const BlogPage: React.FC = () => {
         title="Mobirides Blog"
         subtitle="Insights & Guides"
         description="Discover travel guides, vehicle reviews, business insights, and the latest news about mobility in Botswana."
-        backgroundImage="https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20blog%20writing%20workspace%20laptop%20coffee%20Botswana%20landscape%20travel%20journalism&image_size=landscape_16_9"
+        backgroundImage={blogHeroBg}
         variant="centered"
       />
 
