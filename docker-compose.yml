@@ -1,0 +1,20 @@
+services:
+  mobirides-web:
+    build:
+      context: .
+      secrets:
+        - vite_mapbox_token
+        - vite_supabase_publishable_key
+        - vite_supabase_url
+    ports:
+      - "4173:4173"
+    environment:
+      NODE_ENV: production
+
+secrets:
+  vite_mapbox_token:
+    environment: VITE_MAPBOX_TOKEN
+  vite_supabase_publishable_key:
+    environment: VITE_SUPABASE_PUBLISHABLE_KEY
+  vite_supabase_url:
+    environment: VITE_SUPABASE_URL
