@@ -3,7 +3,7 @@
     "title": "Host Dashboard",
     "subtitle": "Manage your MobiRides hosting business",
     "description": "Track your earnings, manage rides, view analytics, and grow your hosting business with comprehensive tools and insights.",
-    "backgroundImage": "https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20dashboard%20interface%20with%20charts%20and%20analytics%20screens%20in%20a%20professional%20office%20setting%20with%20blue%20and%20purple%20gradient%20lighting&image_size=landscape_16_9"
+    "backgroundImage": "/mobirides-logo.jpg"
   },
   "quickStats": {
     "title": "Today's Overview",

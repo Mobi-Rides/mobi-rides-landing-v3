@@ -151,7 +151,7 @@ const BusinessSolutionsPage: React.FC = () => {
         '95% employee satisfaction rate',
         '60% improvement in on-time arrivals'
       ],
-      logo: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20tech%20company%20logo%20minimalist%20design&image_size=square'
+      logo: '/mobirides-logo.png'
     },
     {
       id: '2',
@@ -164,7 +164,7 @@ const BusinessSolutionsPage: React.FC = () => {
         '30% reduction in late arrivals',
         '25% cost savings on transportation'
       ],
-      logo: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=industrial%20manufacturing%20company%20logo%20professional&image_size=square'
+      logo: '/mobirides-logo.png'
     },
     {
       id: '3',
@@ -177,7 +177,7 @@ const BusinessSolutionsPage: React.FC = () => {
         '50% faster response times',
         'Improved staff retention'
       ],
-      logo: 'https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=healthcare%20medical%20company%20logo%20professional%20clean&image_size=square'
+      logo: '/mobirides-logo.png'
     }
   ];
 

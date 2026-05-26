@@ -13,6 +13,7 @@ import { CarCard } from '../components/CarCard';
 import pricingData from '../data/pricing.json';
 import locationsData from '../data/locations.json';
 import CoverageMap from '../components/CoverageMap';
+import findRideHeroBg from '../assets/find-your-drive.jpg';
 
 
 
@@ -104,7 +105,7 @@ const FindRidePage: React.FC = () => {
         title="Find Your Perfect Ride"
         subtitle="Car Rental"
         description="Choose from our diverse fleet of well-maintained vehicles. From economy cars for city trips to 4x4s for safari adventures."
-        backgroundImage="https://trae-api-sg.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20car%20rental%20fleet%20in%20botswana%20landscape%20with%20acacia%20trees%20professional%20photography&image_size=landscape_16_9"
+        backgroundImage={findRideHeroBg}
       />
 
       <SectionWrapper background="white" padding="medium">

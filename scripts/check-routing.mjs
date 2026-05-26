@@ -8,6 +8,12 @@ const appPath = path.join(srcDir, 'App.tsx');
 const vercelPath = path.join(root, 'vercel.json');
 
 const failures = [];
+const forbiddenRuntimeAssetPatterns = [
+  {
+    pattern: /trae-api[^"'\s)]*|text_to_image|mchost\.guru/g,
+    message: 'Generated-image API URLs are not stable production assets. Use bundled or public image files instead.',
+  },
+];
 
 const read = (filePath) => fs.readFileSync(filePath, 'utf8');
 
@@ -102,6 +108,24 @@ for (const filePath of sourceFiles) {
   collectMatches(filePath, source, /\b(?:href|to|ctaLink):\s*["']([^"']+)["']/g);
   collectMatches(filePath, source, /navigate\(\s*["']([^"']+)["']/g);
   collectMatches(filePath, source, /pathname:\s*["']([^"']+)["']/g);
+}
+
+const checkedAssetFiles = [
+  ...sourceFiles,
+  ...walk(path.join(root, 'src', 'data')).filter((filePath) => /\.json$/.test(filePath)),
+];
+
+for (const filePath of checkedAssetFiles) {
+  const source = read(filePath);
+  for (const { pattern, message } of forbiddenRuntimeAssetPatterns) {
+    pattern.lastIndex = 0;
+    const match = pattern.exec(source);
+    if (!match) continue;
+
+    const relativePath = path.relative(root, filePath);
+    const line = source.slice(0, match.index).split('\n').length;
+    failures.push(`${relativePath}:${line} contains "${match[0]}". ${message}`);
+  }
 }
 
 for (const link of staticInternalLinks) {

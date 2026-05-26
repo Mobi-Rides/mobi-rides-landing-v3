@@ -8,6 +8,7 @@ import {
   ArrowRight, ExternalLink, Search, Filter, ChevronRight, HelpCircle
 } from 'lucide-react';
 import hostSupportData from '../data/hostSupport.json';
+import hostSupportHeroBg from '../assets/customer-support.jpg';
 
 interface QuickAction {
   title: string;
@@ -144,7 +145,7 @@ const HostSupportPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-blue-600/90 to-purple-600/90"></div>
           <div className="absolute inset-0">
             <img 
-              src={hostSupportData.hero.backgroundImage}
+              src={hostSupportHeroBg}
               alt="MobiRides Host Support"
               className="w-full h-full object-cover"
             />
