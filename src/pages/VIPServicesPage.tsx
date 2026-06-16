@@ -192,7 +192,7 @@ const VIPServicesPage: React.FC = () => {
               <Button size="lg" className="btn-primary text-base" onClick={scrollToForm}>
                 Request a Quote <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-              <Button size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white hover:text-primary text-base" asChild>
+              <Button size="lg" className="bg-white text-primary hover:bg-gray-100 text-base" asChild>
                 <a href="tel:+26777123456">
                   <Phone className="w-4 h-4 mr-2" /> Call Us Now
                 </a>
@@ -460,7 +460,7 @@ const VIPServicesPage: React.FC = () => {
             <Button size="lg" variant="secondary" onClick={scrollToForm}>
               Get a Quote <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-            <Button size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white hover:text-primary" asChild>
+            <Button size="lg" className="bg-white text-primary hover:bg-gray-100" asChild>
               <a href="mailto:hello@mobirides.africa">
                 hello@mobirides.africa
               </a>
