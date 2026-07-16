@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import posts from "@/data/blog-posts.json";
+import posts from "../../../data/blog-posts.json";
 
 type Post = {
   id: string;

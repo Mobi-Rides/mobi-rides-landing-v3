@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import faq from "@/data/faq.json";
+import faq from "../../../data/faq.json";
 
 type Question = { id: string; question: string; answer: string; tags?: string[] };
 type Category = { id: string; name: string; description?: string; questions: Question[] };

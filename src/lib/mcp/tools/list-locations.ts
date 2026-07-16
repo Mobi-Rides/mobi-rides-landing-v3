@@ -1,6 +1,6 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import locations from "@/data/locations.json";
+import locations from "../../../data/locations.json";
 
 export default defineTool({
   name: "list_locations",

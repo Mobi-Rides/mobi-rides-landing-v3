@@ -8,7 +8,354 @@ import { defineMcp } from "npm:@lovable.dev/mcp-js@0.22.2";
 // src/lib/mcp/tools/list-locations.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z } from "npm:zod@^3.25.76";
-import locations from "npm:@/data/locations.json";
+
+// src/data/locations.json
+var locations_default = {
+  currentCities: [
+    {
+      id: "gaborone",
+      name: "Gaborone",
+      region: "South-East District",
+      population: 246325,
+      status: "active",
+      launchDate: "2023-01-15",
+      coverage: 95,
+      averageWaitTime: 8,
+      coordinates: {
+        lat: -24.6282,
+        lng: 25.9231
+      },
+      serviceAreas: [
+        "City Centre",
+        "Block 6",
+        "Block 7",
+        "Block 8",
+        "Block 9",
+        "Block 10",
+        "Broadhurst",
+        "Extension 2",
+        "Extension 4",
+        "Extension 6",
+        "Extension 9",
+        "Extension 10",
+        "Extension 11",
+        "Extension 12",
+        "Extension 14",
+        "Extension 15",
+        "Extension 16",
+        "Extension 17",
+        "Extension 18",
+        "Extension 20",
+        "Gaborone West",
+        "Mogoditshane",
+        "Tlokweng",
+        "Phakalane",
+        "Kumakwane"
+      ],
+      landmarks: [
+        "Sir Seretse Khama International Airport",
+        "University of Botswana",
+        "Gaborone Game Reserve",
+        "Three Dikgosi Monument",
+        "National Museum",
+        "Main Mall",
+        "Riverwalk Mall",
+        "Game City Mall",
+        "Rail Park Mall"
+      ],
+      stats: {
+        totalRides: 125e3,
+        availableVehicles: 450,
+        customerSatisfaction: 4.7
+      }
+    },
+    {
+      id: "francistown",
+      name: "Francistown",
+      region: "North-East District",
+      population: 103417,
+      status: "active",
+      launchDate: "2023-03-20",
+      coverage: 85,
+      averageWaitTime: 12,
+      coordinates: {
+        lat: -21.1699,
+        lng: 27.5084
+      },
+      serviceAreas: [
+        "City Centre",
+        "Aerodrome",
+        "Bluetown",
+        "Donga",
+        "Extension 2",
+        "Extension 4",
+        "Gerald Estate",
+        "Kgaphamadi",
+        "Monarch",
+        "Newtown",
+        "Tati Siding",
+        "Tatitown"
+      ],
+      landmarks: [
+        "Francistown Airport",
+        "Supa Ngwao Museum",
+        "Tachila Nature Reserve",
+        "Francistown Stadium",
+        "Galo Mall",
+        "Nzano Mall"
+      ],
+      stats: {
+        totalRides: 45e3,
+        availableVehicles: 180,
+        customerSatisfaction: 4.5
+      }
+    },
+    {
+      id: "maun",
+      name: "Maun",
+      region: "North-West District",
+      population: 65e3,
+      status: "active",
+      launchDate: "2023-06-10",
+      coverage: 75,
+      averageWaitTime: 15,
+      coordinates: {
+        lat: -19.9835,
+        lng: 23.4164
+      },
+      serviceAreas: [
+        "Boseja",
+        "Disaneng",
+        "Maun Airport Area",
+        "Matlapaneng",
+        "Sedie",
+        "Sexaxa",
+        "Shorobe Road",
+        "Thamalakane"
+      ],
+      landmarks: [
+        "Maun Airport",
+        "Okavango Delta",
+        "Nhabe Museum",
+        "Maun Sports Complex",
+        "Thamalakane River Lodge"
+      ],
+      stats: {
+        totalRides: 28e3,
+        availableVehicles: 95,
+        customerSatisfaction: 4.6
+      }
+    }
+  ],
+  upcomingCities: [
+    {
+      id: "kasane",
+      name: "Kasane",
+      region: "Chobe District",
+      population: 9250,
+      status: "planned",
+      expectedLaunch: "2024-04-15",
+      coordinates: {
+        lat: -17.8145,
+        lng: 25.1503
+      },
+      targetCoverage: 80,
+      estimatedVehicles: 25,
+      keyFeatures: [
+        "Tourism-focused service",
+        "Airport transfers",
+        "Safari lodge connections",
+        "Border crossing support"
+      ]
+    },
+    {
+      id: "palapye",
+      name: "Palapye",
+      region: "Central District",
+      population: 35e3,
+      status: "planned",
+      expectedLaunch: "2024-06-01",
+      coordinates: {
+        lat: -22.5436,
+        lng: 27.1247
+      },
+      targetCoverage: 70,
+      estimatedVehicles: 45,
+      keyFeatures: [
+        "Railway station connections",
+        "Mining area service",
+        "Inter-city travel hub"
+      ]
+    },
+    {
+      id: "serowe",
+      name: "Serowe",
+      region: "Central District",
+      population: 47419,
+      status: "planned",
+      expectedLaunch: "2024-08-15",
+      coordinates: {
+        lat: -22.3928,
+        lng: 26.7108
+      },
+      targetCoverage: 75,
+      estimatedVehicles: 60,
+      keyFeatures: [
+        "Historical sites access",
+        "Educational institutions",
+        "Government offices"
+      ]
+    },
+    {
+      id: "lobatse",
+      name: "Lobatse",
+      region: "South-East District",
+      population: 30883,
+      status: "planned",
+      expectedLaunch: "2024-10-01",
+      coordinates: {
+        lat: -25.2272,
+        lng: 25.6847
+      },
+      targetCoverage: 85,
+      estimatedVehicles: 40,
+      keyFeatures: [
+        "Industrial area coverage",
+        "Court complex access",
+        "Border town services"
+      ]
+    }
+  ],
+  serviceZones: {
+    urban: {
+      name: "Urban Areas",
+      description: "City centers and high-density residential areas",
+      coverage: "24/7 service",
+      averageWaitTime: "5-10 minutes",
+      features: [
+        "High driver density",
+        "Premium vehicle options",
+        "Express booking",
+        "Corporate accounts"
+      ]
+    },
+    suburban: {
+      name: "Suburban Areas",
+      description: "Residential extensions and developing areas",
+      coverage: "5:00 AM - 11:00 PM",
+      averageWaitTime: "8-15 minutes",
+      features: [
+        "Standard service",
+        "School run specials",
+        "Shopping center hubs"
+      ]
+    },
+    airport: {
+      name: "Airport Zones",
+      description: "Airport pickup and drop-off areas",
+      coverage: "24/7 service",
+      averageWaitTime: "3-8 minutes",
+      features: [
+        "Dedicated pickup areas",
+        "Flight tracking",
+        "Luggage assistance",
+        "Premium vehicles available"
+      ]
+    },
+    tourism: {
+      name: "Tourism Areas",
+      description: "Hotels, lodges, and tourist attractions",
+      coverage: "6:00 AM - 10:00 PM",
+      averageWaitTime: "10-20 minutes",
+      features: [
+        "Multilingual hosts",
+        "Tour guide partnerships",
+        "Scenic route options",
+        "Cultural site access"
+      ]
+    }
+  },
+  expansionPlan: {
+    phase1: {
+      timeline: "Q2 2024",
+      cities: ["Kasane", "Palapye"],
+      focus: "Tourism and transport hubs",
+      investment: "2.5M BWP",
+      expectedVehicles: 70
+    },
+    phase2: {
+      timeline: "Q3-Q4 2024",
+      cities: ["Serowe", "Lobatse"],
+      focus: "Government and industrial centers",
+      investment: "3.2M BWP",
+      expectedVehicles: 100
+    },
+    phase3: {
+      timeline: "2025",
+      cities: ["Molepolole", "Kanye", "Mochudi"],
+      focus: "Rural connectivity",
+      investment: "4.8M BWP",
+      expectedVehicles: 150
+    }
+  },
+  specialServices: [
+    {
+      name: "Airport Express",
+      description: "Direct airport transfers with premium vehicles",
+      availableIn: ["gaborone", "francistown", "maun"],
+      features: ["Flight tracking", "Meet & greet", "Luggage assistance"]
+    },
+    {
+      name: "Safari Shuttle",
+      description: "Specialized transport to game reserves and lodges",
+      availableIn: ["maun", "kasane"],
+      features: ["4WD vehicles", "Game viewing stops", "Local guides"]
+    },
+    {
+      name: "Business Connect",
+      description: "Corporate transportation solutions",
+      availableIn: ["gaborone", "francistown"],
+      features: ["Account billing", "Priority booking", "Executive vehicles"]
+    },
+    {
+      name: "Medical Transport",
+      description: "Non-emergency medical transportation",
+      availableIn: ["gaborone", "francistown", "maun"],
+      features: ["Wheelchair accessible", "Medical equipment space", "Trained hosts"]
+    }
+  ],
+  coverage: {
+    totalArea: "15,000 km\xB2",
+    populationCovered: "450,000+",
+    averageCoverage: "85%",
+    totalVehicles: 725,
+    totalRides: "200+"
+  },
+  partnerships: [
+    {
+      name: "Botswana Tourism Organisation",
+      type: "Tourism",
+      description: "Official transport partner for tourism promotion"
+    },
+    {
+      name: "University of Botswana",
+      type: "Education",
+      description: "Student transportation services and discounts"
+    },
+    {
+      name: "Sir Seretse Khama International Airport",
+      type: "Transportation Hub",
+      description: "Authorized airport pickup and drop-off services"
+    },
+    {
+      name: "Major Hotels & Lodges",
+      type: "Hospitality",
+      description: "Guest transportation and concierge services"
+    }
+  ]
+};
+
+// src/lib/mcp/tools/list-locations.ts
 var list_locations_default = defineTool({
   name: "list_locations",
   title: "List MobiRides locations",
@@ -18,7 +365,7 @@ var list_locations_default = defineTool({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ status }) => {
-    const data = locations;
+    const data = locations_default;
     const active = data.currentCities ?? [];
     const upcoming = data.upcomingCities ?? [];
     const payload = status === "active" ? { active } : status === "upcoming" ? { upcoming } : { active, upcoming };
@@ -32,7 +379,68 @@ var list_locations_default = defineTool({
 // src/lib/mcp/tools/list-blog-posts.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z as z2 } from "npm:zod@^3.25.76";
-import posts from "npm:@/data/blog-posts.json";
+
+// src/data/blog-posts.json
+var blog_posts_default = [
+  {
+    id: "botswana-driving-guide-2024",
+    title: "Complete Guide to Driving in Botswana: What You Need to Know",
+    slug: "botswana-driving-guide-2024",
+    excerpt: "Essential tips for safe driving in Botswana, including wildlife encounters, road conditions, and local regulations.",
+    content: "Driving in Botswana offers unique experiences but requires preparation. This comprehensive guide covers everything from wildlife encounters to fuel station locations.",
+    author: "Mobirides Team",
+    publishedAt: "2024-01-15",
+    category: "Travel Guides",
+    tags: ["driving", "botswana", "safety", "wildlife"],
+    featuredImage: "/src/assets/botswana-safari.jpg",
+    readTime: 8,
+    featured: true
+  },
+  {
+    id: "car-rental-business-botswana",
+    title: "The Future of Car Rental Business in Botswana",
+    slug: "car-rental-business-botswana",
+    excerpt: "How technology is transforming the car rental industry in Botswana and creating new opportunities for entrepreneurs.",
+    content: "The car rental industry in Botswana is experiencing rapid growth driven by technology and changing consumer preferences.",
+    author: "Business Development Team",
+    publishedAt: "2024-01-10",
+    category: "Business Insights",
+    tags: ["business", "technology", "entrepreneurship"],
+    featuredImage: "/src/assets/gaborone-business.jpg",
+    readTime: 6,
+    featured: false
+  },
+  {
+    id: "best-vehicles-botswana-roads",
+    title: "Best Vehicles for Botswana's Diverse Road Conditions",
+    slug: "best-vehicles-botswana-roads",
+    excerpt: "From city streets to safari trails, discover which vehicles perform best on Botswana's varied terrain.",
+    content: "Botswana's roads range from well-maintained highways to challenging off-road tracks. Choosing the right vehicle is crucial for your journey.",
+    author: "Vehicle Experts",
+    publishedAt: "2024-01-05",
+    category: "Vehicle Reviews",
+    tags: ["vehicles", "reviews", "off-road", "recommendations"],
+    featuredImage: "/src/assets/pickup-truck.jpg",
+    readTime: 5,
+    featured: true
+  },
+  {
+    id: "sustainable-mobility-botswana",
+    title: "Building Sustainable Mobility Solutions in Botswana",
+    slug: "sustainable-mobility-botswana",
+    excerpt: "How shared mobility platforms are contributing to environmental sustainability and economic growth in Botswana.",
+    content: "Sustainable mobility is becoming increasingly important in Botswana as the country focuses on environmental conservation and economic development.",
+    author: "Sustainability Team",
+    publishedAt: "2023-12-28",
+    category: "Local News",
+    tags: ["sustainability", "environment", "mobility", "botswana"],
+    featuredImage: "/src/assets/find-your-drive.jpg",
+    readTime: 7,
+    featured: false
+  }
+];
+
+// src/lib/mcp/tools/list-blog-posts.ts
 var list_blog_posts_default = defineTool2({
   name: "list_blog_posts",
   title: "List blog posts",
@@ -44,7 +452,7 @@ var list_blog_posts_default = defineTool2({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ category, featuredOnly, limit }) => {
-    let items = posts;
+    let items = blog_posts_default;
     if (category) items = items.filter((p) => p.category.toLowerCase() === category.toLowerCase());
     if (featuredOnly) items = items.filter((p) => p.featured);
     const results = items.slice(0, limit).map(({ id, title, slug, excerpt, category: category2, tags, publishedAt, readTime }) => ({
@@ -68,7 +476,6 @@ var list_blog_posts_default = defineTool2({
 // src/lib/mcp/tools/get-blog-post.ts
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z as z3 } from "npm:zod@^3.25.76";
-import posts2 from "npm:@/data/blog-posts.json";
 var get_blog_post_default = defineTool3({
   name: "get_blog_post",
   title: "Get blog post",
@@ -78,7 +485,7 @@ var get_blog_post_default = defineTool3({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ slug }) => {
-    const post = posts2.find((p) => p.slug === slug);
+    const post = blog_posts_default.find((p) => p.slug === slug);
     if (!post) {
       return { content: [{ type: "text", text: `No blog post found with slug '${slug}'.` }], isError: true };
     }
@@ -93,7 +500,268 @@ var get_blog_post_default = defineTool3({
 // src/lib/mcp/tools/search-faq.ts
 import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z as z4 } from "npm:zod@^3.25.76";
-import faq from "npm:@/data/faq.json";
+
+// src/data/faq.json
+var faq_default = {
+  categories: [
+    {
+      id: "general",
+      name: "General",
+      icon: "HelpCircle",
+      description: "Basic information about MobiRides",
+      questions: [
+        {
+          id: "what-is-mobirides",
+          question: "What is MobiRides?",
+          answer: "MobiRides is Botswana's leading ride-sharing platform that connects passengers with reliable drivers across major cities. We provide safe, affordable, and convenient transportation solutions tailored for the Botswana market.",
+          tags: ["about", "service", "botswana"]
+        },
+        {
+          id: "how-it-works",
+          question: "How does MobiRides work?",
+          answer: "Simply download our app, create an account, enter your destination, and request a ride. Our system matches you with the nearest available driver. You can track your driver's location in real-time and pay through the app or cash.",
+          tags: ["how-to", "booking", "process"]
+        },
+        {
+          id: "service-areas",
+          question: "Which cities does MobiRides serve?",
+          answer: "We currently operate in Gaborone, Francistown, and Maun, with plans to expand to Kasane, Palapye, and Serowe in 2024. Check our Locations page for detailed coverage areas.",
+          tags: ["locations", "cities", "coverage"]
+        },
+        {
+          id: "operating-hours",
+          question: "What are MobiRides operating hours?",
+          answer: "MobiRides operates 24/7 in urban areas of Gaborone and Francistown. In other areas, service is typically available from 5:00 AM to 11:00 PM. Airport services are available 24/7.",
+          tags: ["hours", "availability", "schedule"]
+        }
+      ]
+    },
+    {
+      id: "booking",
+      name: "Booking & Rides",
+      icon: "Car",
+      description: "How to book and manage your rides",
+      questions: [
+        {
+          id: "book-ride",
+          question: "How do I book a ride?",
+          answer: "Open the MobiRides app, enter your pickup location and destination, select your preferred ride type, and tap 'Request Ride'. You'll be matched with a nearby driver within minutes.",
+          tags: ["booking", "app", "request"]
+        },
+        {
+          id: "cancel-ride",
+          question: "Can I cancel my ride?",
+          answer: "Yes, you can cancel your ride through the app. Free cancellation is available within 2 minutes of booking. After that, a small cancellation fee of P10 may apply.",
+          tags: ["cancel", "fees", "policy"]
+        },
+        {
+          id: "schedule-ride",
+          question: "Can I schedule a ride in advance?",
+          answer: "Yes! You can schedule rides up to 7 days in advance. This is perfect for airport trips, important meetings, or early morning rides. Scheduled rides have a small booking fee of P5.",
+          tags: ["schedule", "advance", "booking"]
+        },
+        {
+          id: "ride-types",
+          question: "What types of rides are available?",
+          answer: "We offer MobiGo (economy), MobiComfort (premium), MobiXL (large groups), and MobiDelivery (package delivery). Each option is designed for different needs and budgets.",
+          tags: ["types", "options", "categories"]
+        },
+        {
+          id: "wait-time",
+          question: "How long do I have to wait for a ride?",
+          answer: "Average wait times are 3-5 minutes in urban areas and 8-12 minutes in suburban areas. During peak hours or bad weather, wait times may be slightly longer.",
+          tags: ["wait", "time", "eta"]
+        }
+      ]
+    },
+    {
+      id: "payment",
+      name: "Payment & Pricing",
+      icon: "CreditCard",
+      description: "Payment methods and pricing information",
+      questions: [
+        {
+          id: "payment-methods",
+          question: "What payment methods do you accept?",
+          answer: "We accept cash, mobile money (Orange Money, MyZaka), credit/debit cards, and in-app wallet. You can add multiple payment methods and choose your preferred option for each ride.",
+          tags: ["payment", "methods", "mobile-money"]
+        },
+        {
+          id: "pricing-calculation",
+          question: "How is the ride price calculated?",
+          answer: "Pricing is based on distance, time, and demand. Base fare starts at P8, plus P2.50 per km and P0.50 per minute. During peak hours, surge pricing may apply with a maximum of 2x normal rates.",
+          tags: ["pricing", "calculation", "surge"]
+        },
+        {
+          id: "surge-pricing",
+          question: "What is surge pricing?",
+          answer: "Surge pricing occurs during high-demand periods (rush hours, events, bad weather) to ensure ride availability. The app will clearly show surge rates before you confirm your booking.",
+          tags: ["surge", "peak", "demand"]
+        },
+        {
+          id: "receipts",
+          question: "Can I get a receipt for my ride?",
+          answer: "Yes! Digital receipts are automatically sent to your email after each ride. You can also view and download receipts from the 'Trip History' section in the app.",
+          tags: ["receipt", "invoice", "history"]
+        },
+        {
+          id: "refunds",
+          question: "How do refunds work?",
+          answer: "Refunds are processed within 3-5 business days for valid claims. Common reasons include driver cancellations, route issues, or service problems. Contact support through the app to request a refund.",
+          tags: ["refund", "money-back", "claims"]
+        }
+      ]
+    },
+    {
+      id: "safety",
+      name: "Safety & Security",
+      icon: "Shield",
+      description: "Safety features and security measures",
+      questions: [
+        {
+          id: "safety-features",
+          question: "What safety features does MobiRides have?",
+          answer: "We offer real-time GPS tracking, driver background checks, vehicle inspections, in-app emergency button, ride sharing with contacts, and 24/7 safety support. Your safety is our top priority.",
+          tags: ["safety", "features", "security"]
+        },
+        {
+          id: "emergency-help",
+          question: "What should I do in an emergency?",
+          answer: "Use the emergency button in the app to immediately contact local authorities and our safety team. You can also call our 24/7 safety hotline at 123-4567 or contact emergency services at 999.",
+          tags: ["emergency", "help", "contact"]
+        },
+        {
+          id: "driver-verification",
+          question: "How are drivers verified?",
+          answer: "All drivers undergo comprehensive background checks, provide valid driving licenses, vehicle registration, and insurance. They must also complete our safety training program before joining the platform.",
+          tags: ["verification", "background", "checks"]
+        },
+        {
+          id: "share-trip",
+          question: "Can I share my trip details with someone?",
+          answer: "Yes! You can share your live trip details with up to 3 trusted contacts. They'll receive real-time updates on your location and estimated arrival time for added peace of mind.",
+          tags: ["share", "tracking", "contacts"]
+        },
+        {
+          id: "lost-items",
+          question: "What if I leave something in the car?",
+          answer: "Contact the driver directly through the app within 24 hours, or use our Lost & Found feature. We'll help coordinate the return of your items. A small delivery fee may apply for item returns.",
+          tags: ["lost", "items", "found"]
+        }
+      ]
+    },
+    {
+      id: "drivers",
+      name: "For Drivers",
+      icon: "Users",
+      description: "Information for current and prospective drivers",
+      questions: [
+        {
+          id: "become-driver",
+          question: "How can I become a MobiRides driver?",
+          answer: "Apply through our website or app. You'll need a valid Botswana driving license (3+ years), vehicle registration, insurance, and to pass our background check. The approval process takes 3-5 business days.",
+          tags: ["driver", "application", "requirements"]
+        },
+        {
+          id: "driver-earnings",
+          question: "How much can drivers earn?",
+          answer: "Drivers keep 80% of each fare after MobiRides' 20% service fee. Average earnings range from P150-300 per day, depending on hours worked and demand. Weekly bonuses are available for active drivers.",
+          tags: ["earnings", "income", "commission"]
+        },
+        {
+          id: "vehicle-requirements",
+          question: "What are the vehicle requirements?",
+          answer: "Vehicles must be 2010 or newer, have 4 doors, pass safety inspection, and maintain comprehensive insurance. Popular models include Toyota Corolla, Nissan Almera, and Honda Fit.",
+          tags: ["vehicle", "requirements", "inspection"]
+        },
+        {
+          id: "driver-support",
+          question: "What support is available for drivers?",
+          answer: "We provide 24/7 driver support, regular training sessions, vehicle maintenance partnerships, fuel discounts, and a dedicated driver community forum for tips and support.",
+          tags: ["support", "training", "community"]
+        },
+        {
+          id: "driver-insurance",
+          question: "Does MobiRides provide insurance for drivers?",
+          answer: "We provide additional commercial insurance coverage while you're actively driving for MobiRides. However, you must maintain your own comprehensive vehicle insurance as a requirement.",
+          tags: ["insurance", "coverage", "protection"]
+        }
+      ]
+    },
+    {
+      id: "technical",
+      name: "Technical Support",
+      icon: "Smartphone",
+      description: "App issues and technical help",
+      questions: [
+        {
+          id: "app-not-working",
+          question: "The app is not working properly. What should I do?",
+          answer: "Try closing and reopening the app, check your internet connection, or restart your phone. If issues persist, update to the latest app version or contact our technical support team.",
+          tags: ["app", "technical", "troubleshooting"]
+        },
+        {
+          id: "gps-issues",
+          question: "My location is not accurate. How can I fix this?",
+          answer: "Ensure location services are enabled for MobiRides, check if you're in an area with good GPS signal, and try moving to an open area. You can also manually adjust your pickup location on the map.",
+          tags: ["gps", "location", "accuracy"]
+        },
+        {
+          id: "payment-failed",
+          question: "My payment failed. What should I do?",
+          answer: "Check your payment method details, ensure sufficient funds/credit, and verify your internet connection. You can also try a different payment method or contact your bank if the issue persists.",
+          tags: ["payment", "failed", "error"]
+        },
+        {
+          id: "app-updates",
+          question: "How do I update the MobiRides app?",
+          answer: "Visit the Google Play Store or Apple App Store, search for MobiRides, and tap 'Update' if available. Enable automatic updates to always have the latest features and security improvements.",
+          tags: ["update", "app-store", "version"]
+        },
+        {
+          id: "account-issues",
+          question: "I'm having trouble with my account. Who can help?",
+          answer: "Contact our customer support through the app's Help section, email hello@mobirides.africa, or call our helpline. We're available 24/7 to help resolve account-related issues.",
+          tags: ["account", "support", "help"]
+        }
+      ]
+    }
+  ],
+  popularQuestions: [
+    "what-is-mobirides",
+    "how-it-works",
+    "book-ride",
+    "payment-methods",
+    "safety-features",
+    "become-driver"
+  ],
+  searchTags: [
+    "booking",
+    "payment",
+    "safety",
+    "driver",
+    "app",
+    "pricing",
+    "locations",
+    "support",
+    "emergency",
+    "cancel",
+    "schedule",
+    "insurance",
+    "technical",
+    "refund",
+    "surge"
+  ],
+  contactInfo: {
+    supportEmail: "hello@mobirides.africa",
+    driverEmail: "drivers@mobirides.africa",
+    emergencyHotline: "+267 911 MOBI (6624)",
+    businessHours: "24/7 Support Available",
+    responseTime: "Within 2 hours during business hours"
+  }
+};
+
+// src/lib/mcp/tools/search-faq.ts
 var search_faq_default = defineTool4({
   name: "search_faq",
   title: "Search MobiRides FAQ",
@@ -105,7 +773,7 @@ var search_faq_default = defineTool4({
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ query, limit }) => {
     const q = query.toLowerCase();
-    const categories = faq.categories ?? [];
+    const categories = faq_default.categories ?? [];
     const matches = [];
     for (const cat of categories) {
       for (const item of cat.questions ?? []) {
