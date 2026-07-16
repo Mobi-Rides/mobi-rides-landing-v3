@@ -27,7 +27,7 @@ const OVERVIEW = {
       key: "vip",
       name: "VIP & Executive Services",
       description:
-        "Chauffeur and executive shuttle, airport transfers, event and conference transport, safari drives and tours. Trusted by diplomats (Austrian & Ireland Ambassadors), Techstars program managers, and corporate clients.",
+        "Chauffeur and executive shuttle, airport transfers, event and conference transport, safari drives and tours. Trusted by diplomats and Techstars program managers.",
       url: "https://mobirides.com/vip",
     },
     {
@@ -45,13 +45,12 @@ const OVERVIEW = {
   ],
   contact: {
     email: "hello@mobirides.africa",
-    quotesEmail: "hello@mobirides.africa",
     supportUrl: "https://mobirides.com/support",
     contactUrl: "https://mobirides.com/contact",
   },
 };
 
-export default (await import("@lovable.dev/mcp-js")).defineTool({
+export default defineTool({
   name: "get_services_overview",
   title: "MobiRides services overview",
   description: "Get a structured overview of MobiRides services (Rent a Car, Host, Rent2Buy, VIP, Business, Damage Protection) with links and contact info.",
