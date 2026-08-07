@@ -1,8 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Using working Supabase credentials from mobirides-app
+//
+// The previous anon key here was Supabase's old "legacy" JWT-format key,
+// disabled platform-wide on 2026-04-06 in favor of the new
+// publishable/secret key format -- every query through this client has
+// been silently 401ing ("Legacy API keys are disabled") since then, which
+// is why cars weren't showing on /find-ride. Swapped to the current active
+// publishable key.
 const supabaseUrl = 'https://putjowciegpzdheideaf.supabase.co';
-const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1dGpvd2NpZWdwemRoZWlkZWFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQ5NTQ5MTQsImV4cCI6MjA1MDUzMDkxNH0.p3UPDQc4Y9r1BbMB4cPssPKNvoj5fbf9b9M40x6724o';
+const supabaseAnonKey = 'sb_publishable_gGmqR81ZdJV5HOwbeWgPAA_nSZsQER6';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
