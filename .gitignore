@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 
+# Secrets -- was committed to git history since 1c31375 (2025-09-16) with a
+# live RESEND_API_KEY inside; that key needs rotating regardless of this
+# gitignore entry, since removing the file now doesn't erase it from
+# history. .env.example stays tracked as the template.
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
